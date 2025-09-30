@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Page d’accueil</title>
+</head>
+<body>
+    <h1>Bienvenue sur le blog</h1>
+    <ul>
+        {% for article in articles %}
+            <li>
+                <h2>{{ article.titre }}</h2>
+                <p>{{ article.contenu|truncatewords:30 }}</p>
+                <small>Publié le {{ article.date_publication }}</small>
+            </li>
+        {% empty %}
+            <li>Aucun article disponible.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
